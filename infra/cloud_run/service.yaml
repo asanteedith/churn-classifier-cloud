@@ -15,12 +15,12 @@ spec:
         autoscaling.knative.dev/maxScale: "3"
     spec:
       containers:
-        - image: REGION-docker.pkg.dev/PROJECT_ID/REPO_NAME/prediction-api:latest
+        - image: us-central1-docker.pkg.dev/customer-churn-495700/group-b2-repo/prediction-api:latest
           ports:
             - containerPort: 8080
           env:
             - name: MLFLOW_TRACKING_URI
-              value: "REPLACE_WITH_MLFLOW_URL"
+              value: "https://mlflow-server-731843304542.us-central1.run.app"
             - name: MODEL_REGISTRY_NAME
               value: "group-b2-model"
           resources:
